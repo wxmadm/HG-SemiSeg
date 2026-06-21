@@ -1,0 +1,20 @@
+# arguments for dataset
+dataset: busbra
+nclass: 2
+crop_size: 256
+data_root: /home/wxm/code/UniMatch-main/splits/busbra
+
+# arguments for training
+epochs: 300
+batch_size: 6 # per GPU x 4 GPUs
+lr: 0.01
+lr_multi: 10.0
+criterion:
+  name: CELoss
+  kwargs:
+    ignore_index: 255
+conf_thresh: 0.95
+
+# arguments for model
+replace_stride_with_dilation: [False, False, True]
+dilations: [6, 12, 18]
